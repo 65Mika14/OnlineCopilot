@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f3eb">
+  <title>Лист и чашка — городская оранжерея</title>
+  <style>
+    :root {
+      --cream: #f6f3eb;
+      --green: #234b3a;
+      --light-green: #dce7d5;
+      --orange: #d8794c;
+      --ink: #202720;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+
+    .container { width: min(1120px, 90%); margin: auto; }
+
+    header {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      color: var(--green);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span { color: var(--orange); }
+    nav { display: flex; gap: 30px; font-size: .92rem; }
+    nav a:hover { color: var(--orange); }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 100px;
+      padding: 14px 22px;
+      background: var(--green);
+      color: white;
+      font-weight: 700;
+      transition: transform .2s, background .2s;
+    }
+
+    .button:hover { background: #163629; transform: translateY(-2px); }
+    .button-light { background: white; color: var(--green); }
+
+    .hero {
+      min-height: 590px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-radius: 28px;
+      color: white;
+      background:
+        linear-gradient(90deg, rgba(20, 42, 31, .76), rgba(20, 42, 31, .08)),
+        url("https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1800&q=85")
+        center 52% / cover;
+    }
+
+    .hero-copy { max-width: 590px; padding: 64px; }
+    .eyebrow {
+      color: #f1c4a5;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .76rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 18px 0;
+      font-family: Georgia, serif;
+      font-size: clamp(3rem, 7vw, 5.8rem);
+      font-weight: 500;
+      line-height: .98;
+      letter-spacing: -3px;
+    }
+
+    .hero p { max-width: 420px; color: #f0eee7; line-height: 1.7; }
+    .hero-actions { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+
+    section { padding: 92px 0; }
+    .section-heading { max-width: 580px; margin-bottom: 36px; }
+    .section-heading h2 {
+      margin: 10px 0;
+      color: var(--green);
+      font: 500 clamp(2.2rem, 4vw, 3.3rem) Georgia, serif;
+      letter-spacing: -1px;
+    }
+
+    .section-heading p { color: #69736b; line-height: 1.7; }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    .menu-card {
+      padding: 28px;
+      border-radius: 20px;
+      background: white;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .menu-card:hover { transform: translateY(-5px); box-shadow: 0 14px 35px #234b3a12; }
+    .menu-icon { font-size: 2rem; }
+    .menu-card h3 { margin: 18px 0 8px; color: var(--green); font: 500 1.5rem Georgia, serif; }
+    .menu-card p { min-height: 48px; color: #69736b; line-height: 1.55; font-size: .94rem; }
+    .price { color: var(--orange); font-weight: 800; }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 54px;
+      align-items: center;
+    }
+
+    .about-image {
+      min-height: 420px;
+      border-radius: 24px;
+      background: url("https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=1000&q=85")
+        center / cover;
+    }
+
+    .about-copy h2 {
+      color: var(--green);
+      font: 500 clamp(2.2rem, 4vw, 3.2rem) Georgia, serif;
+      letter-spacing: -1px;
+    }
+
+    .about-copy p { color: #69736b; line-height: 1.8; }
+    .features { display: flex; gap: 24px; margin-top: 28px; }
+    .feature strong { display: block; color: var(--green); font: 500 1.8rem Georgia, serif; }
+    .feature span { color: #69736b; font-size: .85rem; }
+
+    .visit {
+      padding: 54px;
+      border-radius: 26px;
+      background: var(--light-green);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .visit h2 { margin: 0 0 10px; color: var(--green); font: 500 2.5rem Georgia, serif; }
+    .visit p { margin: 0; color: #536257; line-height: 1.6; }
+
+    footer { padding: 28px 0; color: #68736a; font-size: .88rem; }
+    .footer-row { display: flex; justify-content: space-between; gap: 16px; }
+
+    dialog {
+      width: min(420px, 90%);
+      border: 0;
+      border-radius: 22px;
+      padding: 30px;
+      color: var(--ink);
+      box-shadow: 0 20px 80px #0004;
+    }
+
+    dialog::backdrop { background: #10251dcc; }
+    dialog h2 { margin-top: 0; color: var(--green); font: 500 2rem Georgia, serif; }
+    .form-field { display: grid; gap: 7px; margin: 15px 0; }
+    .form-field input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d7ded5;
+      border-radius: 10px;
+      font: inherit;
+    }
+
+    .form-actions { display: flex; gap: 10px; margin-top: 22px; }
+    .close-button { border: 0; background: transparent; color: #69736b; padding: 12px; }
+
+    @media (max-width: 720px) {
+      header { height: 72px; }
+      nav { display: none; }
+      .hero { min-height: 540px; background-position: 60% center; }
+      .hero-copy { padding: 30px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .about { grid-template-columns: 1fr; gap: 28px; }
+      .about-image { min-height: 300px; }
+      .visit { padding: 32px; align-items: flex-start; flex-direction: column; }
+      section { padding: 66px 0; }
+      .footer-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <a class="logo" href="#" aria-label="Лист и чашка — на главную">лист<span>&</span>чашка</a>
+    <nav aria-label="Главная навигация">
+      <a href="#menu">Меню</a>
+      <a href="#about">О нас</a>
+      <a href="#visit">Контакты</a>
+    </nav>
+    <button class="button" data-open-booking>Забронировать</button>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow">Кофейня · оранжерея · тихий уголок</div>
+          <h1 id="hero-title">Глоток<br>зелёного</h1>
+          <p>Прячемся от городского шума среди растений, ароматного кофе и любимых людей.</p>
+          <div class="hero-actions">
+            <a class="button button-light" href="#menu">Посмотреть меню</a>
+            <a class="button" href="#about">Найти своё место</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="menu" class="container">
+      <div class="section-heading">
+        <div class="eyebrow" style="color: var(--orange)">Что сегодня вкусного</div>
+        <h2>Собрали для вас</h2>
+        <p>Готовим с любовью, выбираем сезонные продукты и всегда рады приготовить напиток именно так, как нравится вам.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div class="menu-icon">☕</div>
+          <h3>Флэт уайт</h3>
+          <p>Двойной эспрессо и нежное молоко от местной фермы.</p>
+          <div class="price">от 240 ₽</div>
+        </article>
+        <article class="menu-card">
+          <div class="menu-icon">🍵</div>
+          <h3>Матча-латте</h3>
+          <p>Японская матча, мягкая сладость и выбор молока.</p>
+          <div class="price">от 320 ₽</div>
+        </article>
+        <article class="menu-card">
+          <div class="menu-icon">🥐</div>
+          <h3>Булочка с корицей</h3>
+          <p>Слоёная, тёплая, с ароматной корицей и глазурью.</p>
+          <div class="price">190 ₽</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="container">
+      <div class="about">
+        <div class="about-image" role="img" aria-label="Кофе и уютная атмосфера кофейни"></div>
+        <div class="about-copy">
+          <div class="eyebrow" style="color: var(--orange)">Немного о нас</div>
+          <h2>Здесь можно просто быть</h2>
+          <p>«Лист и чашка» — небольшая городская оранжерея, где можно начать день с кофе, поработать в тишине или встретиться с друзьями.</p>
+          <p>У нас много зелени, мягкий свет и никуда не нужно спешить.</p>
+          <div class="features">
+            <div class="feature"><strong>40+</strong><span>видов растений</span></div>
+            <div class="feature"><strong>8:00</strong><span>открываемся каждый день</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" class="container">
+      <div class="visit">
+        <div>
+          <h2>Заглянете сегодня?</h2>
+          <p>Садовая улица, 18 · Ежедневно с 8:00 до 21:00<br>Пара минут пешком от метро «Парк».</p>
+        </div>
+        <button class="button" data-open-booking>Забронировать столик</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="footer-row">
+      <span>© 2025 «Лист и чашка»</span>
+      <span>Кофе, зелень и немного спокойствия 🌿</span>
+    </div>
+  </footer>
+
+  <dialog id="booking-dialog">
+    <form id="booking-form">
+      <h2>Будем вас ждать</h2>
+      <p>Оставьте контакты — и мы придержим для вас столик.</p>
+      <label class="form-field">Ваше имя
+        <input name="name" autocomplete="name" required placeholder="Например, Аня">
+      </label>
+      <label class="form-field">Телефон
+        <input name="phone" type="tel" autocomplete="tel" required placeholder="+7">
+      </label>
+      <div class="form-actions">
+        <button class="button" type="submit">Отправить</button>
+        <button class="close-button" type="button" data-close-booking>Отмена</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    const bookingDialog = document.querySelector("#booking-dialog");
+
+    document.querySelectorAll("[data-open-booking]").forEach((button) => {
+      button.addEventListener("click", () => bookingDialog.showModal());
+    });
+
+    document.querySelector("[data-close-booking]").addEventListener("click", () => {
+      bookingDialog.close();
+    });
+
+    document.querySelector("#booking-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      bookingDialog.close();
+      event.currentTarget.reset();
+      alert("Спасибо! Мы скоро свяжемся с вами.");
+    });
+  </script>
+</body>
+</html>
