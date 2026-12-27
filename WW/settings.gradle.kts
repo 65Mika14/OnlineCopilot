@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "WeatherWidget"
+rootProject.name = "WW"
 include(":app")
