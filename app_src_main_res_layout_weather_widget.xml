@@ -1,0 +1,33 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:background="#EAF4FF">
+
+    <TextView
+        android:id="@+id/weather_place"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Погода рядом"
+        android:textColor="#18324B"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/weather_temperature"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Нажмите для обновления"
+        android:textColor="#18324B"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/weather_description"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Нужен доступ к местоположению"
+        android:textColor="#45627D"
+        android:textSize="13sp" />
+</LinearLayout>
