@@ -1,0 +1,5 @@
+name: ShadowFall
+version: 1.0.0
+main: com.shadowfall.ShadowFallPlugin
+api-version: '1.21'
+description: Тёплое приветствие новичков на сервере ShadowFall
