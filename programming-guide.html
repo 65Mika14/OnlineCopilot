@@ -3,33 +3,33 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1020">
-  <title>Кодоскоп — путеводитель по программированию</title>
+  <meta name="theme-color" content="#101423">
+  <title>Кодовая карта — путеводитель по программированию</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #0b1020;
-      --surface: #121a2d;
-      --surface-2: #19243a;
-      --text: #edf2ff;
-      --muted: #9ba9c4;
-      --accent: #73f5c2;
-      --accent-2: #9b8cff;
-      --line: rgba(255,255,255,.1);
-      --shadow: 0 18px 55px rgba(0,0,0,.24);
+      --bg: #101423;
+      --surface: #191f32;
+      --surface-2: #202840;
+      --text: #f3f5ff;
+      --muted: #aab3ca;
+      --accent: #9c8cff;
+      --accent-2: #62e6c6;
+      --border: rgba(255,255,255,.1);
+      --shadow: 0 18px 50px rgba(0,0,0,.2);
     }
 
     body.light {
       color-scheme: light;
-      --bg: #f3f6fc;
+      --bg: #f5f6fc;
       --surface: #fff;
-      --surface-2: #eaf0fb;
-      --text: #152038;
-      --muted: #586782;
-      --accent: #087c62;
-      --accent-2: #6449d8;
-      --line: rgba(20,35,65,.12);
-      --shadow: 0 18px 55px rgba(33,50,90,.1);
+      --surface-2: #edf0fa;
+      --text: #20243a;
+      --muted: #636b82;
+      --accent: #6853db;
+      --accent-2: #138f77;
+      --border: rgba(25,35,70,.12);
+      --shadow: 0 18px 50px rgba(40,45,90,.09);
     }
 
     * { box-sizing: border-box; }
@@ -37,327 +37,293 @@
     body {
       margin: 0;
       background:
-        radial-gradient(ellipse at 75% 0%, rgba(108,96,255,.14), transparent 35%),
+        radial-gradient(ellipse at 10% 0%, rgba(156,140,255,.14), transparent 35%),
         var(--bg);
       color: var(--text);
       font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif;
       transition: background .25s, color .25s;
     }
-    a { color: inherit; text-decoration: none; }
-    button, input { font: inherit; }
+    a { color: inherit; }
     .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
-
-    header {
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: color-mix(in srgb, var(--bg) 84%, transparent);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(16px);
+      z-index: 5;
+      border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px);
     }
-    .topbar {
+    .nav {
       min-height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
     }
-    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; }
-    .logo {
-      width: 38px; height: 38px; border-radius: 12px;
-      display: grid; place-items: center;
-      color: #07151a; background: var(--accent); font-weight: 900;
-    }
-    nav { display: flex; gap: 20px; color: var(--muted); font-size: 14px; }
-    nav a:hover { color: var(--accent); }
+    .brand { font-weight: 850; text-decoration: none; letter-spacing: -.04em; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-size: .9rem; text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
 
     .hero { padding: 82px 0 58px; }
     .eyebrow {
-      display: inline-flex; gap: 8px; align-items: center;
-      color: var(--accent); font-size: 13px; font-weight: 750;
-      letter-spacing: .08em; text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-2);
+      font-size: .85rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: .12em;
     }
-    h1 { max-width: 760px; margin: 17px 0; font-size: clamp(42px, 7vw, 76px); line-height: 1.04; letter-spacing: -.055em; }
-    .gradient {
-      color: transparent;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      background-clip: text;
-    }
-    .hero p { max-width: 660px; color: var(--muted); font-size: 18px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 25px; }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 11px 17px; border: 1px solid var(--line); border-radius: 12px;
-      color: var(--text); background: var(--surface); font-weight: 700;
+    h1 { max-width: 800px; margin: 16px 0; font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: 1.02; letter-spacing: -.065em; }
+    .hero p { max-width: 680px; color: var(--muted); font-size: 1.15rem; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
       transition: transform .2s, border-color .2s;
     }
-    .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .btn.primary { color: #07151a; background: var(--accent); border-color: transparent; }
+    .button:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .button.primary { border: 0; background: linear-gradient(120deg, var(--accent), #7664e8); color: white; }
 
-    .searchbox {
-      display: flex; align-items: center; gap: 12px; max-width: 560px;
-      margin-top: 34px; padding: 13px 16px;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-    }
-    .searchbox input { width: 100%; color: var(--text); background: transparent; border: 0; outline: 0; }
-    .searchbox input::placeholder { color: var(--muted); }
-
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 12px 0 62px; }
-    .stat, .card, .panel {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 18px; box-shadow: var(--shadow);
-    }
-    .stat { padding: 18px 20px; }
-    .stat strong { display: block; font-size: 24px; }
-    .stat span { color: var(--muted); font-size: 13px; }
-
-    section { padding: 28px 0 48px; }
-    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 20px; }
-    h2 { margin: 0; font-size: clamp(27px, 4vw, 38px); letter-spacing: -.035em; }
-    .section-heading p { max-width: 520px; margin: 0; color: var(--muted); }
+    main { padding-bottom: 60px; }
+    section { margin: 34px 0 58px; }
+    .section-heading { margin-bottom: 22px; }
+    .section-heading h2 { margin: 0 0 6px; font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -.04em; }
+    .section-heading p { max-width: 720px; margin: 0; color: var(--muted); }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .card { padding: 21px; }
-    .card h3 { margin: 8px 0; font-size: 19px; }
-    .card p { margin: 0; color: var(--muted); }
-    .icon {
-      width: 42px; height: 42px; display: grid; place-items: center;
-      border-radius: 13px; background: var(--surface-2); font-size: 20px;
+    .card {
+      padding: 21px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
     }
+    .card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .card p, .card li { color: var(--muted); }
+    .card p { margin: 0; }
+    .icon { font-size: 1.5rem; margin-bottom: 8px; }
     .tag {
-      display: inline-block; margin: 12px 5px 0 0; padding: 4px 9px;
-      border: 1px solid var(--line); border-radius: 20px;
-      color: var(--muted); font-size: 12px;
+      display: inline-block;
+      margin: 10px 6px 0 0;
+      padding: 4px 9px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: .78rem;
     }
-
-    .roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: step; }
-    .step { position: relative; padding: 19px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+    .roadmap { display: grid; gap: 12px; counter-reset: step; }
+    .step {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 15px;
+      align-items: start;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+    }
     .step::before {
-      counter-increment: step; content: "0" counter(step);
-      display: inline-block; margin-bottom: 10px; color: var(--accent); font-weight: 850;
+      counter-increment: step;
+      content: counter(step, decimal-leading-zero);
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      color: var(--accent);
+      font-weight: 800;
     }
-    .step h3 { margin: 0 0 6px; font-size: 16px; }
-    .step p { margin: 0; color: var(--muted); font-size: 14px; }
-
-    .code-card { overflow: hidden; border-radius: 17px; border: 1px solid var(--line); background: #080d18; }
-    .code-top { padding: 10px 15px; color: #aab6ce; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 13px; }
-    pre { overflow-x: auto; margin: 0; padding: 20px; color: #d7e5ff; font: 14px/1.7 ui-monospace, SFMono-Regular, Consolas, monospace; }
-    .comment { color: #8392aa; }
-    .keyword { color: #c4a4ff; }
-    .string { color: #8de7bb; }
-
-    .resource-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .resource {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 15px 17px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
-    }
-    .resource span { color: var(--muted); font-size: 13px; }
-    .resource b { display: block; }
-    .arrow { color: var(--accent); font-size: 20px; }
-
+    .step h3 { margin: 0 0 4px; }
+    .step p { margin: 0; color: var(--muted); }
     .callout {
-      margin: 30px 0 65px; padding: 25px;
-      border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
-      border-radius: 20px; background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 10%, var(--surface)), var(--surface));
+      padding: clamp(24px, 5vw, 42px);
+      border: 1px solid rgba(156,140,255,.35);
+      border-radius: 24px;
+      background: linear-gradient(130deg, rgba(156,140,255,.16), rgba(98,230,198,.08));
     }
-    .callout h2 { font-size: 25px; }
-    .callout p { color: var(--muted); margin-bottom: 0; }
-    footer { padding: 22px 0 35px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .callout h2 { margin-top: 0; }
+    .callout p { max-width: 700px; color: var(--muted); }
+    .callout .button { margin-top: 10px; }
+    .tips { padding-left: 20px; }
+    .tips li { margin: 8px 0; color: var(--muted); }
+    footer { border-top: 1px solid var(--border); padding: 24px 0 38px; color: var(--muted); font-size: .9rem; }
 
-    .theme-toggle {
-      position: fixed; right: 20px; bottom: 20px; z-index: 20;
-      display: flex; gap: 9px; align-items: center;
-      padding: 12px 16px; border: 1px solid var(--line); border-radius: 99px;
-      color: var(--text); background: var(--surface); box-shadow: var(--shadow);
+    #theme-toggle {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 10;
+      min-height: 48px;
+      padding: 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+      font: inherit;
+      font-weight: 700;
       cursor: pointer;
     }
-    .empty { display: none; padding: 25px; color: var(--muted); text-align: center; }
 
-    @media (max-width: 800px) {
-      nav { display: none; }
+    @media (max-width: 780px) {
       .grid { grid-template-columns: repeat(2, 1fr); }
-      .roadmap { grid-template-columns: repeat(2, 1fr); }
-      .section-heading { display: block; }
-      .section-heading p { margin-top: 8px; }
+      .nav-links { gap: 11px; }
     }
-    @media (max-width: 540px) {
+    @media (max-width: 560px) {
       .wrap { width: min(100% - 28px, 1120px); }
-      .hero { padding-top: 57px; }
-      .stats, .grid, .roadmap, .resource-list { grid-template-columns: 1fr; }
-      .stats { margin-bottom: 40px; }
-      .theme-toggle { right: 14px; bottom: 14px; }
+      .nav { align-items: flex-start; flex-direction: column; padding: 12px 0; }
+      .nav-links { font-size: .83rem; }
+      .hero { padding-top: 55px; }
+      .grid { grid-template-columns: 1fr; }
+      #theme-toggle { right: 14px; bottom: 14px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap topbar">
-      <a class="brand" href="#top"><span class="logo">&lt;/&gt;</span> Кодоскоп</a>
-      <nav aria-label="Основная навигация">
-        <a href="#directions">Направления</a>
-        <a href="#roadmap">Путь новичка</a>
-        <a href="#example">Пример кода</a>
-        <a href="#resources">Ресурсы</a>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top">КОДОВАЯ<span> КАРТА</span></a>
+      <nav class="nav-links" aria-label="Разделы сайта">
+        <a href="#start">С чего начать</a>
+        <a href="#languages">Языки</a>
+        <a href="#skills">Основы</a>
+        <a href="#projects">Проекты</a>
+        <a href="#learn">Обучение</a>
       </nav>
     </div>
   </header>
 
-  <main id="top" class="wrap">
-    <div class="hero">
-      <span class="eyebrow">✦ Путеводитель по миру кода</span>
-      <h1>Программирование — это способ <span class="gradient">создавать новое</span></h1>
-      <p>Разберись, какие бывают направления, что учить сначала и как превратить любопытство в первый рабочий проект.</p>
+  <div class="wrap">
+    <header class="hero" id="top">
+      <span class="eyebrow">✦ Путеводитель для начинающих</span>
+      <h1>Программирование — это способ создавать.</h1>
+      <p>Сайты, игры, приложения и полезные инструменты начинаются с идеи и нескольких строк кода. Здесь — понятная карта, которая поможет выбрать направление и сделать первые шаги.</p>
       <div class="hero-actions">
-        <a class="btn primary" href="#roadmap">Начать путь →</a>
-        <a class="btn" href="#directions">Изучить направления</a>
+        <a class="button primary" href="#start">Начать путь ↓</a>
+        <a class="button" href="#projects">Посмотреть идеи проектов</a>
       </div>
-      <label class="searchbox">
-        <span>⌕</span>
-        <input id="search" type="search" placeholder="Найти тему: Python, сайты, алгоритмы…" aria-label="Поиск по материалам">
-      </label>
-    </div>
+    </header>
 
-    <div class="stats">
-      <div class="stat"><strong>01</strong><span>Начни с интересной задачи</span></div>
-      <div class="stat"><strong>20 минут</strong><span>Регулярная практика важнее марафонов</span></div>
-      <div class="stat"><strong>∞</strong><span>Идей, которые можно воплотить</span></div>
-    </div>
+    <main>
+      <section id="start">
+        <div class="section-heading">
+          <h2>С чего начать</h2>
+          <p>Не нужно учить всё сразу. Выбери небольшую цель, попробуй и постепенно добавляй новые знания.</p>
+        </div>
+        <div class="roadmap">
+          <article class="step">
+            <div><h3>Выбери направление</h3><p>Хочешь делать сайты, игры, приложения или работать с данными? Интерес — отличный компас.</p></div>
+          </article>
+          <article class="step">
+            <div><h3>Освой базовые идеи</h3><p>Переменные, условия, циклы и функции встречаются во многих языках программирования.</p></div>
+          </article>
+          <article class="step">
+            <div><h3>Создай маленький проект</h3><p>Например, викторину или страницу о любимой игре. Практика помогает связать знания воедино.</p></div>
+          </article>
+          <article class="step">
+            <div><h3>Покажи результат и улучши его</h3><p>Попроси обратную связь, исправь ошибки и добавь одну новую функцию.</p></div>
+          </article>
+        </div>
+      </section>
 
-    <section id="directions" data-searchable>
-      <div class="section-heading">
-        <h2>Куда ведёт код</h2>
-        <p>Выбери направление по тому, что тебе нравится создавать. Менять его позже — нормально.</p>
-      </div>
-      <div class="grid">
-        <article class="card" data-searchable>
-          <div class="icon">🌐</div><h3>Веб-разработка</h3>
-          <p>Сайты и веб-приложения. HTML задаёт структуру, CSS отвечает за внешний вид, JavaScript — за интерактивность.</p>
-          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
-        </article>
-        <article class="card" data-searchable>
-          <div class="icon">📱</div><h3>Мобильные приложения</h3>
-          <p>Приложения для телефонов и планшетов. Для Android часто используют Kotlin, а для iOS — Swift.</p>
-          <span class="tag">Kotlin</span><span class="tag">Swift</span><span class="tag">Интерфейсы</span>
-        </article>
-        <article class="card" data-searchable>
-          <div class="icon">🤖</div><h3>Искусственный интеллект</h3>
-          <p>Работа с данными и моделями, которые находят закономерности. Для старта полезны Python и основы статистики.</p>
-          <span class="tag">Python</span><span class="tag">Данные</span><span class="tag">Модели</span>
-        </article>
-        <article class="card" data-searchable>
-          <div class="icon">🎮</div><h3>Разработка игр</h3>
-          <p>Игровая логика, уровни, анимация и физика. Можно начать с простых игр на движке Godot или Unity.</p>
-          <span class="tag">C#</span><span class="tag">Godot</span><span class="tag">Unity</span>
-        </article>
-        <article class="card" data-searchable>
-          <div class="icon">⚙️</div><h3>Серверы и автоматизация</h3>
-          <p>Серверная логика, API, обработка файлов и автоматизация повторяющихся действий.</p>
-          <span class="tag">Python</span><span class="tag">Java</span><span class="tag">API</span>
-        </article>
-        <article class="card" data-searchable>
-          <div class="icon">🛡️</div><h3>Кибербезопасность</h3>
-          <p>Защита систем и данных: безопасная разработка, анализ рисков и ответственное тестирование.</p>
-          <span class="tag">Сети</span><span class="tag">Защита</span><span class="tag">Этика</span>
-        </article>
-      </div>
-    </section>
+      <section id="languages">
+        <div class="section-heading">
+          <h2>Популярные языки и направления</h2>
+          <p>У каждого инструмента свои сильные стороны. Это не рейтинг — выбирай тот, который подходит твоей задумке.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><div class="icon">🌐</div><h3>HTML и CSS</h3><p>HTML задаёт структуру веб-страницы, а CSS отвечает за её внешний вид: цвета, отступы и адаптацию под экран.</p><span class="tag">Веб-дизайн</span><span class="tag">Старт</span></article>
+          <article class="card"><div class="icon">⚡</div><h3>JavaScript</h3><p>Добавляет сайтам интерактивность: меню, формы, игры в браузере и обновление содержимого без перезагрузки.</p><span class="tag">Веб</span><span class="tag">Интерактивность</span></article>
+          <article class="card"><div class="icon">🐍</div><h3>Python</h3><p>Популярный язык с понятным синтаксисом. Подходит для первых программ, автоматизации, анализа данных и прототипов.</p><span class="tag">Начинающим</span><span class="tag">Данные</span></article>
+          <article class="card"><div class="icon">🕹️</div><h3>C#</h3><p>Часто используется для разработки игр в Unity, а также приложений и программ для компьютера.</p><span class="tag">Игры</span><span class="tag">Приложения</span></article>
+          <article class="card"><div class="icon">📱</div><h3>Kotlin</h3><p>Современный язык для Android-разработки. На нём создают приложения и виджеты для смартфонов.</p><span class="tag">Android</span><span class="tag">Мобильная разработка</span></article>
+          <article class="card"><div class="icon">🧱</div><h3>Scratch</h3><p>Визуальная среда, где программы собираются из блоков. Хороший способ познакомиться с логикой и простыми играми.</p><span class="tag">Блоки</span><span class="tag">Игры</span></article>
+        </div>
+      </section>
 
-    <section id="roadmap" data-searchable>
-      <div class="section-heading">
-        <h2>Маршрут новичка</h2>
-        <p>Не нужно изучать всё сразу. Двигайся небольшими шагами и закрепляй каждую тему практикой.</p>
-      </div>
-      <div class="roadmap">
-        <article class="step"><h3>Выбери цель</h3><p>Например: сделать страницу, игру или программу для учёбы.</p></article>
-        <article class="step"><h3>Освой основы</h3><p>Переменные, условия, циклы, функции и работа с ошибками.</p></article>
-        <article class="step"><h3>Создай проект</h3><p>Собери небольшой результат и добавляй возможности постепенно.</p></article>
-        <article class="step"><h3>Покажи и улучши</h3><p>Попроси обратную связь, исправь недочёты и запиши, чему научился.</p></article>
-      </div>
-    </section>
+      <section id="skills">
+        <div class="section-heading">
+          <h2>Идеи, которые встречаются в коде</h2>
+          <p>Эти понятия помогают объяснить компьютеру, что именно нужно сделать.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><h3>Переменные</h3><p>Именованные места для данных: например, имя игрока, счёт или текущая температура.</p></article>
+          <article class="card"><h3>Условия</h3><p>Выбор действия в зависимости от ситуации: если ответ верный — начислить очко, иначе — показать подсказку.</p></article>
+          <article class="card"><h3>Циклы</h3><p>Повторение действий. Цикл может перебрать список вопросов или обновлять игровое состояние.</p></article>
+          <article class="card"><h3>Функции</h3><p>Именованные блоки кода для задач, которые удобно выполнять отдельно и использовать повторно.</p></article>
+          <article class="card"><h3>Списки и коллекции</h3><p>Способ хранить наборы связанных данных: например, вопросы викторины или список покупок.</p></article>
+          <article class="card"><h3>Отладка</h3><p>Поиск причины ошибки. Разработчики читают сообщения, проверяют предположения и исправляют код шаг за шагом.</p></article>
+        </div>
+      </section>
 
-    <section data-searchable>
-      <div class="section-heading">
-        <h2>Понятия, которые пригодятся</h2>
-        <p>Это фундамент: он встречается во многих языках и направлениях.</p>
-      </div>
-      <div class="grid">
-        <article class="card"><div class="icon">📦</div><h3>Переменная</h3><p>Именованное место, где программа хранит значение: число, текст или другой объект.</p></article>
-        <article class="card"><div class="icon">🔀</div><h3>Условие</h3><p>Позволяет выбрать действие в зависимости от ситуации: если условие верно — сделать одно, иначе — другое.</p></article>
-        <article class="card"><div class="icon">🔁</div><h3>Цикл</h3><p>Повторяет действия несколько раз. Например, перебирает все элементы списка.</p></article>
-        <article class="card"><div class="icon">🧩</div><h3>Функция</h3><p>Небольшой именованный блок кода, который можно вызывать повторно и передавать ему данные.</p></article>
-        <article class="card"><div class="icon">🗂️</div><h3>Алгоритм</h3><p>Понятная последовательность шагов для решения задачи — от входных данных до результата.</p></article>
-        <article class="card"><div class="icon">🐞</div><h3>Отладка</h3><p>Поиск причины ошибки и её исправление. Ошибки — обычная часть разработки, а не повод бросать.</p></article>
-      </div>
-    </section>
+      <section id="projects">
+        <div class="section-heading">
+          <h2>Что можно сделать для практики</h2>
+          <p>Начинай с простой версии. Улучшать проект можно бесконечно — и это часть обучения.</p>
+        </div>
+        <div class="grid">
+          <article class="card"><h3>Персональная страница</h3><p>Расскажи о своих увлечениях, добавь изображения, ссылки и список любимых вещей.</p></article>
+          <article class="card"><h3>Викторина</h3><p>Придумай вопросы, варианты ответов и подсчёт очков. Затем добавь уровни сложности.</p></article>
+          <article class="card"><h3>Планировщик дел</h3><p>Составляй список задач и отмечай выполненные. Можно добавить категории и приоритеты.</p></article>
+          <article class="card"><h3>Мини-игра</h3><p>Создай угадайку числа, «камень, ножницы, бумага» или простую реакционную игру.</p></article>
+          <article class="card"><h3>Генератор идей</h3><p>Пусть программа случайно выбирает тему для рисунка, рассказа или нового проекта.</p></article>
+          <article class="card"><h3>Погодная карточка</h3><p>Покажи город, температуру и значок погоды. Для реальных прогнозов понадобятся данные погодного сервиса.</p></article>
+        </div>
+      </section>
 
-    <section id="example" data-searchable>
-      <div class="section-heading">
-        <h2>Первый маленький пример</h2>
-        <p>Программа просит имя и выводит приветствие. Так выглядят ввод, переменная и вывод результата в Python.</p>
-      </div>
-      <div class="code-card">
-        <div class="code-top">hello.py · Python</div>
-        <pre><code><span class="comment"># Получаем текст от пользователя</span>
-name = input(<span class="string">"Как тебя зовут? "</span>)
+      <section>
+        <div class="section-heading">
+          <h2>Полезные привычки разработчика</h2>
+          <p>Хорошая работа — это не только написать код, но и понять задачу, проверить результат и сделать его удобным.</p>
+        </div>
+        <div class="card">
+          <ul class="tips">
+            <li>Разбивай большую задачу на маленькие понятные шаги.</li>
+            <li>Давай переменным и функциям ясные названия.</li>
+            <li>Проверяй программу после каждого небольшого изменения.</li>
+            <li>Если что-то не работает, прочитай сообщение об ошибке и проверь последние изменения.</li>
+            <li>Сохраняй удачные версии проекта и записывай, что хочешь улучшить дальше.</li>
+            <li>Не бойся задавать вопросы: умение искать объяснения — важная часть программирования.</li>
+          </ul>
+        </div>
+      </section>
 
-<span class="comment"># Собираем и выводим приветствие</span>
-print(<span class="string">f"Привет, {name}! Добро пожаловать в мир кода."</span>)</code></pre>
-      </div>
-    </section>
+      <section id="learn" class="callout">
+        <span class="eyebrow">Учиться интереснее вместе</span>
+        <h2>Хочешь программировать не в одиночку?</h2>
+        <p>На занятиях можно разбирать задачи с преподавателем, придумывать собственные проекты и знакомиться с ребятами, которым тоже интересны технологии.</p>
+        <a class="button primary" href="https://kvantastika.ru/" target="_blank" rel="noopener noreferrer">Узнать о занятиях в «Квантастике» ↗</a>
+      </section>
+    </main>
 
-    <section id="resources" data-searchable>
-      <div class="section-heading">
-        <h2>Полезные инструменты</h2>
-        <p>Не обязательно пользоваться всем сразу — выбери инструменты под свою задачу.</p>
-      </div>
-      <div class="resource-list">
-        <a class="resource" href="https://code.visualstudio.com/" target="_blank" rel="noreferrer"><div><b>Visual Studio Code</b><span>Редактор кода</span></div><span class="arrow">↗</span></a>
-        <a class="resource" href="https://git-scm.com/" target="_blank" rel="noreferrer"><div><b>Git</b><span>История изменений проекта</span></div><span class="arrow">↗</span></a>
-        <a class="resource" href="https://developer.mozilla.org/ru/" target="_blank" rel="noreferrer"><div><b>MDN Web Docs</b><span>Справочник по веб-технологиям</span></div><span class="arrow">↗</span></a>
-        <a class="resource" href="https://www.python.org/doc/" target="_blank" rel="noreferrer"><div><b>Документация Python</b><span>Официальное руководство</span></div><span class="arrow">↗</span></a>
-      </div>
-    </section>
+    <footer>
+      <p>Кодовая карта · Учись, пробуй, создавай.</p>
+    </footer>
+  </div>
 
-    <div class="callout">
-      <h2>Главный секрет — делать</h2>
-      <p>Первый проект не обязан быть идеальным. Калькулятор, список дел или простая игра дадут больше опыта, чем бесконечное чтение без практики.</p>
-    </div>
-  </main>
-
-  <footer>
-    <div class="wrap">Кодоскоп · Учись создавать, экспериментируй и не бойся ошибок.</div>
-  </footer>
-
-  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">
-    <span id="themeIcon">☀️</span><span id="themeLabel">Светлая тема</span>
-  </button>
+  <button id="theme-toggle" type="button" aria-label="Переключить цветовую тему">☀️ Светлая тема</button>
 
   <script>
-    const body = document.body;
-    const toggle = document.getElementById("themeToggle");
-    const themeIcon = document.getElementById("themeIcon");
-    const themeLabel = document.getElementById("themeLabel");
+    const themeButton = document.querySelector("#theme-toggle");
 
-    toggle.addEventListener("click", () => {
-      body.classList.toggle("light");
-      const isLight = body.classList.contains("light");
-      themeIcon.textContent = isLight ? "🌙" : "☀️";
-      themeLabel.textContent = isLight ? "Тёмная тема" : "Светлая тема";
-      localStorage.setItem("kodоскоп-theme", isLight ? "light" : "dark");
-    });
-
-    if (localStorage.getItem("kodоскоп-theme") === "light") {
-      body.classList.add("light");
-      themeIcon.textContent = "🌙";
-      themeLabel.textContent = "Тёмная тема";
-    }
-
-    const search = document.getElementById("search");
-    const cards = [...document.querySelectorAll("[data-searchable]")];
-    search.addEventListener("input", () => {
-      const query = search.value.trim().toLowerCase();
-      cards.forEach(card => {
-        card.hidden = query !== "" && !card.textContent.toLowerCase().includes(query);
-      });
+    themeButton.addEventListener("click", () => {
+      const isLight = document.body.classList.toggle("light");
+      themeButton.textContent = isLight ? "🌙 Тёмная тема" : "☀️ Светлая тема";
+      document.querySelector('meta[name="theme-color"]')
+        .setAttribute("content", isLight ? "#f5f6fc" : "#101423");
     });
   </script>
 </body>
